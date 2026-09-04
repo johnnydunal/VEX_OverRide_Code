@@ -44,6 +44,8 @@ void autonomous()
 
 void opcontrol()
 {
+
+    bool reversed = false;
     
     // loop to continuously update motors
     while (true) {
@@ -51,6 +53,15 @@ void opcontrol()
         // get joystick positions
         int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+            reversed = !reversed;
+        } 
+
+        if (reversed) {
+            leftY = -leftY;
+            rightX = -rightX;
+        }
 
         chassis.arcade(leftY, rightX);
         pros::delay(20);
