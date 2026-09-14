@@ -45,7 +45,14 @@ void autonomous()
 void opcontrol()
 {
 
-    bool reversed = false;
+    enum class motor_direction {
+        reversed = -1,
+        off = 0,
+        forward = 1
+    };
+
+    bool drive_reversed = false;
+    motor_direction intake_direction = motor_direction::off;
     
     // loop to continuously update motors
     while (true) {
@@ -54,16 +61,45 @@ void opcontrol()
         int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
+        // Toggle drive reversed
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-            reversed = !reversed;
-        } 
+            drive_reversed = !drive_reversed;
+        }
+        
+        // Toggle intake
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+            if (intake_direction == motor_direction::off) {
+                intake_direction = motor_direction::forward;
+            }
+            else {
+                intake_direction = motor_direction::off;
+            }
+        }
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+            if (intake_direction == motor_direction::off) {
+                intake_direction = motor_direction::reversed;
+            }
+            else {
+                intake_direction = motor_direction::off;
+            }
+        }
 
-        if (reversed) {
+        if (drive_reversed) {
             leftY = -leftY;
             rightX = -rightX;
         }
 
+        if (intake_direction == motor_direction::forward) {
+            intake.move(127);
+        }
+        else if (intake_direction == motor_direction::reversed) {
+            intake.move(-27);
+        }
+        else {
+            intake.move(0);
+        }
+
         chassis.arcade(leftY, rightX);
-        pros::delay(20);
+        pros::delay(20); // delay to save resources
     }
 }

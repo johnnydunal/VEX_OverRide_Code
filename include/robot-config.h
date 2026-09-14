@@ -10,6 +10,8 @@ extern pros::Controller controller;
 extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;
 
+extern pros::Motor intake;
+
 extern lemlib::Drivetrain drivetrain;
 
 // lateral motion controller
