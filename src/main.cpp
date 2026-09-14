@@ -62,12 +62,12 @@ void opcontrol()
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
         // Toggle drive reversed
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
             drive_reversed = !drive_reversed;
         }
         
         // Toggle intake
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
             if (intake_direction == motor_direction::off) {
                 intake_direction = motor_direction::forward;
             }
@@ -75,7 +75,7 @@ void opcontrol()
                 intake_direction = motor_direction::off;
             }
         }
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
             if (intake_direction == motor_direction::off) {
                 intake_direction = motor_direction::reversed;
             }
@@ -86,14 +86,13 @@ void opcontrol()
 
         if (drive_reversed) {
             leftY = -leftY;
-            rightX = -rightX;
         }
 
         if (intake_direction == motor_direction::forward) {
             intake.move(127);
         }
         else if (intake_direction == motor_direction::reversed) {
-            intake.move(-27);
+            intake.move(-127);
         }
         else {
             intake.move(0);
