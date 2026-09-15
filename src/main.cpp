@@ -45,13 +45,14 @@ void autonomous()
 void opcontrol()
 {
 
+    // for specifying motor directions more clearly
     enum class motor_direction {
         reversed = -1,
         off = 0,
         forward = 1
     };
 
-    bool drive_reversed = false;
+    bool drive_reversed = false; // keeps track of whether the drive is reversed or not
     motor_direction intake_direction = motor_direction::off;
     
     // loop to continuously update motors
@@ -64,9 +65,14 @@ void opcontrol()
         // Toggle drive reversed
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
             drive_reversed = !drive_reversed;
+            controller.rumble("."); // rumble - actual vibration on controller
         }
         
         // Toggle intake
+        /*
+        If already on, both buttons (R1 and R2) will turn it off.
+        If off, R1 will turn it on forward, and R2 will turn it on reversed.
+        */
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
             if (intake_direction == motor_direction::off) {
                 intake_direction = motor_direction::forward;
@@ -84,10 +90,12 @@ void opcontrol()
             }
         }
 
+        // Reverse only the forward/backward direction, not the turning direction
         if (drive_reversed) {
             leftY = -leftY;
         }
 
+        // set voltages for intake motor based on current intake setting
         if (intake_direction == motor_direction::forward) {
             intake.move(127);
         }
