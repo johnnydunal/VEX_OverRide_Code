@@ -54,6 +54,10 @@ void opcontrol()
 
     bool drive_reversed = false; // keeps track of whether the drive is reversed or not
     motor_direction intake_direction = motor_direction::off;
+    bool claw_opened = false;
+    bool claw_flipped = false;
+
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     
     // loop to continuously update motors
     while (true) {
@@ -61,6 +65,7 @@ void opcontrol()
         // get joystick positions
         int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+        int rightY = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_Y);
 
         // Toggle drive reversed
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
@@ -90,6 +95,27 @@ void opcontrol()
             }
         }
 
+        // toggle claw_open pneumatic
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+            claw_opened = !claw_opened;
+            if (claw_opened) {
+                claw_open.set_value(1);
+            }
+            else {
+                claw_open.set_value(0);
+            }
+        }
+        // toggle claw_flip pneumatic
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+            claw_flipped = !claw_flipped;
+            if (claw_flipped) {
+                claw_flip.set_value(1);
+            }
+            else {
+                claw_flip.set_value(0);
+            }
+        }
+
         // Reverse only the forward/backward direction, not the turning direction
         if (drive_reversed) {
             leftY = -leftY;
@@ -106,7 +132,8 @@ void opcontrol()
             intake.move(0);
         }
 
-        chassis.arcade(leftY, rightX);
-        pros::delay(20); // delay to save resources
+        lift.move(rightY); // Set lift movement
+        chassis.arcade(leftY, rightX); // Set drivetrain movement
+        pros::delay(20); // Delay to save resources
     }
 }

@@ -8,6 +8,10 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup leftMotors({-1, -2}, pros::MotorGearset::blue);
 pros::MotorGroup rightMotors({11, 12}, pros::MotorGearset::blue);
 pros::Motor intake (5, pros::MotorGearset::blue);
+pros::Motor lift (-6, pros::MotorGearset::green);
+
+pros::ADIDigitalOut claw_open('A'); // pneumatic to open the claw
+pros::ADIDigitalOut claw_flip('B'); // pneumatic to flip the claw
 
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
                               &rightMotors, // right motor group
