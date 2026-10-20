@@ -12,10 +12,10 @@ extern pros::MotorGroup rightMotors;
 
 extern pros::Motor intake;
 extern pros::Motor lift;
+extern pros::Motor claw_flip;
 
 // pneumatics
 extern pros::ADIDigitalOut claw_open;
-extern pros::ADIDigitalOut claw_flip;
 
 extern lemlib::Drivetrain drivetrain;
 

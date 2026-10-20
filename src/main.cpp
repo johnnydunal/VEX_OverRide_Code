@@ -109,10 +109,10 @@ void opcontrol()
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
             claw_flipped = !claw_flipped;
             if (claw_flipped) {
-                claw_flip.set_value(1);
+                claw_flip.move_relative(300, 100);
             }
             else {
-                claw_flip.set_value(0);
+                claw_flip.move_relative(-300, 100);
             }
         }
 
