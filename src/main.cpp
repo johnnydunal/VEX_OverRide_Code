@@ -8,6 +8,8 @@ void initialize()
 
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate(); // calibrate sensors
+
+    rotation_sensor.reset_position(); // reset rotation sensor on lift to 0
     
     /*
     pros::Task screenTask([&]() {

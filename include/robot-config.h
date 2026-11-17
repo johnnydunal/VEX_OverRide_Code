@@ -15,9 +15,14 @@ extern pros::Motor lift_one;
 extern pros::Motor lift_two;
 extern pros::Motor claw_flip;
 
+// sensors
+extern pros::Rotation rotation_sensor;
+// imu later
+
 // pneumatics
 extern pros::ADIDigitalOut claw_open;
 
+// drivetrain
 extern lemlib::Drivetrain drivetrain;
 
 // lateral motion controller

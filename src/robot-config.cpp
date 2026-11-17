@@ -3,15 +3,33 @@
 #include "lemlib/chassis/trackingWheel.hpp"
 #include "pros/abstract_motor.hpp"
 
+// PORT NUMBERS
+const int LEFT_MOTOR_1_PORT = 1;
+const int LEFT_MOTOR_2_PORT = 2;
+const int RIGHT_MOTOR_1_PORT = 11;
+const int RIGHT_MOTOR_2_PORT = 12;
+const int INTAKE_PORT = 5;
+const int LIFT_ONE_PORT = 7;
+const int LIFT_TWO_PORT = 6;
+const int CLAW_FLIP_PORT = 10;
+const int ROTATION_SENSOR_PORT = 20;
+
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::MotorGroup leftMotors({-1, -2}, pros::MotorGearset::blue);
-pros::MotorGroup rightMotors({11, 12}, pros::MotorGearset::blue);
-pros::Motor intake (5, pros::MotorGearset::blue);
-pros::Motor lift_one (7, pros::MotorGearset::red);
-pros::Motor lift_two (6, pros::MotorGearset::red);
-pros::Motor claw_flip(10, pros::MotorGearset::blue); // motor to flip the claw
+pros::MotorGroup leftMotors({-1 * LEFT_MOTOR_1_PORT, -1 * LEFT_MOTOR_2_PORT}, pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({RIGHT_MOTOR_1_PORT, RIGHT_MOTOR_2_PORT}, pros::MotorGearset::blue);
 
+pros::Motor intake (INTAKE_PORT, pros::MotorGearset::blue);
+
+pros::Motor lift_one (LIFT_ONE_PORT, pros::MotorGearset::red);
+pros::Motor lift_two (LIFT_TWO_PORT, pros::MotorGearset::red);
+
+pros::Motor claw_flip(CLAW_FLIP_PORT, pros::MotorGearset::blue); // motor to flip the claw
+
+// sensors
+pros::Rotation rotation_sensor(ROTATION_SENSOR_PORT);
+
+// pneumatics
 pros::ADIDigitalOut claw_open('A'); // pneumatic to open the claw
 
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
