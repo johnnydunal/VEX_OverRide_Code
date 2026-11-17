@@ -11,7 +11,8 @@ extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;
 
 extern pros::Motor intake;
-extern pros::Motor lift;
+extern pros::Motor lift_one;
+extern pros::Motor lift_two;
 extern pros::Motor claw_flip;
 
 // pneumatics

@@ -57,7 +57,8 @@ void opcontrol()
     bool claw_opened = false;
     bool claw_flipped = false;
 
-    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    lift_one.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    lift_two.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     
     // loop to continuously update motors
     while (true) {
@@ -132,7 +133,8 @@ void opcontrol()
             intake.move(0);
         }
 
-        lift.move(rightY); // Set lift movement
+        lift_one.move(rightY); // Set lift movement
+        lift_two.move(rightY); // Set lift movement
         chassis.arcade(leftY, rightX); // Set drivetrain movement
         pros::delay(20); // Delay to save resources
     }

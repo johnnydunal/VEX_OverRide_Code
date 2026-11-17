@@ -8,7 +8,8 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup leftMotors({-1, -2}, pros::MotorGearset::blue);
 pros::MotorGroup rightMotors({11, 12}, pros::MotorGearset::blue);
 pros::Motor intake (5, pros::MotorGearset::blue);
-pros::Motor lift (-6, pros::MotorGearset::green);
+pros::Motor lift_one (7, pros::MotorGearset::red);
+pros::Motor lift_two (6, pros::MotorGearset::red);
 pros::Motor claw_flip(10, pros::MotorGearset::blue); // motor to flip the claw
 
 pros::ADIDigitalOut claw_open('A'); // pneumatic to open the claw
