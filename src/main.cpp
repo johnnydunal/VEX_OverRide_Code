@@ -59,8 +59,13 @@ void opcontrol()
     bool claw_opened = false;
     bool claw_flipped = false;
 
+    // LIFT STUFF
     lift_one.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift_two.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    int target_position = 0;
+    bool manual = true;
+    const int MIN_HEIGHT = 2 * 100; // min lift height, in centidegrees (degrees * 100)
+    const int MAX_HEIGHT = 90 * 100; // max lift height, in centidegrees (degrees * 100)
     
     // loop to continuously update motors
     while (true) {
@@ -135,8 +140,36 @@ void opcontrol()
             intake.move(0);
         }
 
-        lift_one.move(rightY); // Set lift movement
-        lift_two.move(rightY); // Set lift movement
+        // LIFT Code
+        if(manual){
+
+            int current_pos = rotation_sensor.get_position();
+
+            if(abs(rightY) < 5){ // prevent stick drift from messing up lift
+                rightY = 0;
+            }
+
+            // Lift soft-stops
+            if (current_pos >= MAX_HEIGHT && rightY > 0) {
+                rightY = 0;
+            }
+            else if (current_pos <= MIN_HEIGHT && rightY < 0) {
+                rightY = 0;
+            }
+
+            // Apply final power to lift motors
+            if (rightY == 0) {
+                lift_one.brake();
+                lift_two.brake();
+            } else {
+                lift_one.move(rightY);
+                lift_two.move(rightY);
+            }
+
+            // prints current lift position to brain screen
+            pros::lcd::print(1, "Lift Pos: %d ", current_pos);
+        }
+
         chassis.arcade(leftY, rightX); // Set drivetrain movement
         pros::delay(20); // Delay to save resources
     }
