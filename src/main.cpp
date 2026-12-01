@@ -10,6 +10,7 @@ void initialize()
     chassis.calibrate(); // calibrate sensors
 
     rotation_sensor.reset_position(); // reset rotation sensor on lift to 0
+    rotation_sensor.set_reversed(true);
     
     /*
     pros::Task screenTask([&]() {
@@ -64,8 +65,8 @@ void opcontrol()
     lift_two.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     int target_position = 0;
     bool manual = true;
-    const int MIN_HEIGHT = 2 * 100; // min lift height, in centidegrees (degrees * 100)
-    const int MAX_HEIGHT = 90 * 100; // max lift height, in centidegrees (degrees * 100)
+    const int MIN_HEIGHT = 0; // min lift height, in centidegrees (degrees * 100)
+    const int MAX_HEIGHT = 8000; // max lift height, in centidegrees (degrees * 100)
     
     // loop to continuously update motors
     while (true) {
@@ -113,7 +114,7 @@ void opcontrol()
                 claw_open.set_value(0);
             }
         }
-        // toggle claw_flip pneumatic
+        // toggle claw_flip motor
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
             claw_flipped = !claw_flipped;
             if (claw_flipped) {
@@ -145,7 +146,7 @@ void opcontrol()
 
             int current_pos = rotation_sensor.get_position();
 
-            if(abs(rightY) < 5){ // prevent stick drift from messing up lift
+            if(abs(rightY) < 2){ // prevent stick drift from messing up lift
                 rightY = 0;
             }
 
