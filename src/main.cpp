@@ -63,6 +63,7 @@ void opcontrol()
     // LIFT STUFF
     lift_one.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift_two.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    claw_flip.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     int target_position = 0;
     bool manual = true;
     const int MIN_HEIGHT = 0; // min lift height, in centidegrees (degrees * 100)

@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "OverRide Code",
+    "project_name": "Dec_8_OverRide",
     "target": "v5",
     "templates": {
       "LemLib": {
