@@ -45,6 +45,36 @@ void autonomous()
     //
 }
 
+void moveLiftToAngle(int target_centidegrees) {
+
+    double kP = 0.05; // Depends based on lift weight and gear ratio
+    int min_power = 20;
+
+    while (true) {
+        int error = target_centidegrees - rotation_sensor.get_position();
+
+        // Exits when close to target
+        if (std::abs(error) <= 150) {
+            lift_one.brake();
+            lift_two.brake();
+            break;
+        }
+
+        int power = static_cast<int>(error * kP);
+
+        // Enforce minimum power in the direction of travel so it doesn't stall
+        if (power > 0) {
+            power = std::clamp(power, min_power, 127);
+        } else {
+            power = std::clamp(power, -127, -min_power);
+        }
+
+        lift_one.move(power);
+        lift_two.move(power);
+        pros::delay(10);
+    }
+}
+
 void opcontrol()
 {
 
@@ -170,6 +200,11 @@ void opcontrol()
 
             // prints current lift position to brain screen
             pros::lcd::print(1, "Lift Pos: %d ", current_pos);
+        }
+
+        // TEMPORARY TESTING OF PID_BASED MOVEMENT
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+            moveLiftToAngle(4000);
         }
 
         chassis.arcade(leftY, rightX); // Set drivetrain movement
