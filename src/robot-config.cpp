@@ -13,6 +13,7 @@ const int LIFT_ONE_PORT = -7;
 const int LIFT_TWO_PORT = 6;
 const int CLAW_FLIP_PORT = 10;
 const int ROTATION_SENSOR_PORT = 20;
+const int DISTANCE_SENSOR_PORT = 16;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -28,6 +29,7 @@ pros::Motor claw_flip(CLAW_FLIP_PORT, pros::MotorGearset::green); // motor to fl
 
 // sensors
 pros::Rotation rotation_sensor(ROTATION_SENSOR_PORT);
+pros::Distance distance_sensor(DISTANCE_SENSOR_PORT);
 
 // pneumatics
 pros::ADIDigitalOut claw_open('A'); // pneumatic to open the claw

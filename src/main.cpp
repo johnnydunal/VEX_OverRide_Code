@@ -3,6 +3,11 @@
 #include "pros/misc.h"
 #include "pros/motors.h"
 
+// GLOBAL VARS
+const int MIN_HEIGHT = 0; // min lift height, in centidegrees (degrees * 100)
+const int MAX_HEIGHT = 8000; // max lift height, in centidegrees (degrees * 100)
+bool claw_opened = false;
+
 void initialize()
 {
 
@@ -75,6 +80,48 @@ void moveLiftToAngle(int target_centidegrees) {
     }
 }
 
+void moveSlightlyUp() {
+    if (rotation_sensor.get_position() <= 2000) {
+        moveLiftToAngle(300);
+    }
+}
+
+void toggleClaw(){
+    // toggle claw_open pneumatic
+    claw_opened = !claw_opened;
+    if (claw_opened) {
+        claw_open.set_value(1);
+    }
+    else {
+        claw_open.set_value(0);
+        // move slightly up if at bottom
+        moveSlightlyUp();
+    }
+}
+
+void stackToCorrectHeight() {
+    // this method moves lift down until stack is sensed, then stacks current pind
+    while (true) {
+        int dist_mm = distance_sensor.get(); // Returns 9999 if no object detected
+        int confidence = distance_sensor.get_confidence();
+        double velocity = distance_sensor.get_object_velocity();
+
+        // pros::lcd::print(0, "Dist: %d mm (Conf: %d)", dist_mm, confidence);
+        // pros::lcd::print(1, "Vel: %.2f m/s", velocity);
+
+        // pros::lcd::print(0, "Distance: %d\n", distance_sensor.get());
+
+        int32_t dist = distance_sensor.get();
+        if (dist == PROS_ERR) {
+        pros::lcd::print(0, "Sensor Error! errno: %d", errno);
+        } else {
+        pros::lcd::print(0, "Dist: %d mm", dist);
+        }
+
+        pros::delay(20);
+    }
+}
+
 void opcontrol()
 {
 
@@ -85,9 +132,8 @@ void opcontrol()
         forward = 1
     };
 
-    bool drive_reversed = false; // keeps track of whether the drive is reversed or not
+    bool drive_reversed = true; // keeps track of whether the drive is reversed or not
     motor_direction intake_direction = motor_direction::off;
-    bool claw_opened = false;
     bool claw_flipped = false;
 
     // LIFT STUFF
@@ -96,8 +142,6 @@ void opcontrol()
     claw_flip.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     int target_position = 0;
     bool manual = true;
-    const int MIN_HEIGHT = 0; // min lift height, in centidegrees (degrees * 100)
-    const int MAX_HEIGHT = 8000; // max lift height, in centidegrees (degrees * 100)
     
     // loop to continuously update motors
     while (true) {
@@ -137,14 +181,10 @@ void opcontrol()
 
         // toggle claw_open pneumatic
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-            claw_opened = !claw_opened;
-            if (claw_opened) {
-                claw_open.set_value(1);
-            }
-            else {
-                claw_open.set_value(0);
-            }
+            toggleClaw();
         }
+
+        /* NOT USED FOR NOW
         // toggle claw_flip motor
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
             claw_flipped = !claw_flipped;
@@ -155,6 +195,7 @@ void opcontrol()
                 claw_flip.move_relative(-300, 100);
             }
         }
+        */
 
         // Reverse only the forward/backward direction, not the turning direction
         if (drive_reversed) {
@@ -202,9 +243,16 @@ void opcontrol()
             pros::lcd::print(1, "Lift Pos: %d ", current_pos);
         }
 
-        // TEMPORARY TESTING OF PID_BASED MOVEMENT
+        // PID-Based Movement for the lift
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
             moveLiftToAngle(4000);
+        }
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            moveLiftToAngle(550);
+            toggleClaw();
+        }
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+            stackToCorrectHeight();
         }
 
         chassis.arcade(leftY, rightX); // Set drivetrain movement

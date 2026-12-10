@@ -17,6 +17,7 @@ extern pros::Motor claw_flip;
 
 // sensors
 extern pros::Rotation rotation_sensor;
+extern pros::Distance distance_sensor;
 // imu later
 
 // pneumatics

@@ -1,0 +1,4 @@
+TODO
+
+- make time-based exit for the blocking methods
+- make PID control loop better

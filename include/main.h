@@ -68,6 +68,9 @@ void initialize(void);
 void disabled(void);
 void competition_initialize(void);
 void moveLiftToAngle(int target_centidegrees);
+void moveSlightlyUp(void);
+void toggleClaw(void);
+void stackToCorrectHeight(void);
 void opcontrol(void);
 #ifdef __cplusplus
 }
